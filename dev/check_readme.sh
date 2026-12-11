@@ -57,7 +57,8 @@ check_names outputs Outputs
 while read -r name; do
 	default=$(default_in_action "${name}")
 	[ -n "${default}" ] || continue
-	if ! readme_rows Inputs | grep -E "^\| \`${name}\`" | grep -qF "\`${default}\` "; then
+	row=$(readme_rows Inputs | grep -E "^\| \`${name}\`" || true)
+	if ! grep -qF "\`${default}\` " <<<"${row}"; then
 		echo "::error::The default of the input '${name}' is '${default}' in action.yaml but not in README.md"
 		status=1
 	fi

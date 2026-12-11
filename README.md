@@ -348,7 +348,8 @@ The action can only be exercised end to end on GitHub Actions; there is no local
 - `test-export` runs the action from the exported archive (`git archive`) instead of the checkout.
 - `.gitattributes` marks only `.make/`, `dev/`, `review/` and `test/` as `export-ignore`, so a
   release ships everything else. `make check-export` (`ci-export.yaml`) checks that the archive has
-  the required files, not these directories, and stays small, because `uses: ./` runs the whole checkout and would hide a missing file.
+  the required files, not these directories, and stays small, because `uses: ./` runs the whole
+  checkout and would hide a missing file.
 - `make check-readme` (`ci-readme.yaml`) checks that the inputs, the outputs and the defaults in
   this README are the ones declared in `action.yaml`.
 

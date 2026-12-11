@@ -111,7 +111,7 @@ jobs:
       # repo root, so stage the fixture there for the duration of this job.
       - name: Stage fixture package at repo root
         shell: bash
-        run: cp -r test/fixtures/pkg/. .
+        run: cp -R test/fixtures/pkg/. .
 
       - name: Run build-package action (local)
         id: local
@@ -206,7 +206,7 @@ jobs:
 
       - name: Stage fixture package at repo root
         shell: bash
-        run: cp -r test/fixtures/pkg/. .
+        run: cp -R test/fixtures/pkg/. .
 
       - name: Run build-package action (exported)
         id: exported
@@ -246,7 +246,7 @@ jobs:
         shell: bash
         env:
           FIXTURE: ${{ matrix.fixture }}
-        run: cp -r "test/fixtures/${FIXTURE}/." .
+        run: cp -R "test/fixtures/${FIXTURE}/." .
 
       - name: Create stale files in dist/
         if: matrix.stale
@@ -318,7 +318,7 @@ jobs:
 
       - name: Stage fixture package at repo root
         shell: bash
-        run: cp -r test/fixtures/pkg/. .
+        run: cp -R test/fixtures/pkg/. .
 
       - name: Run build-package action (local)
         uses: ./
@@ -390,7 +390,7 @@ jobs:
         shell: bash
         env:
           FIXTURE: ${{ matrix.fixture }}
-        run: cp -r "test/fixtures/${FIXTURE}/." .
+        run: cp -R "test/fixtures/${FIXTURE}/." .
 
       - name: Stage an oversized file in the package
         if: matrix.stage == 'oversized'
@@ -455,7 +455,7 @@ jobs:
         shell: bash
         env:
           FIXTURE: ${{ matrix.fixture }}
-        run: cp -r "test/fixtures/${FIXTURE}/." .
+        run: cp -R "test/fixtures/${FIXTURE}/." .
 
       # The error annotation of this step is expected: the step must fail
       - name: Run build-package action (local)
@@ -497,7 +497,7 @@ jobs:
 
       - name: Stage fixture package at repo root
         shell: bash
-        run: cp -r test/fixtures/pkg-plain-version/. .
+        run: cp -R test/fixtures/pkg-plain-version/. .
 
       - name: Run build-package action (local)
         id: local
@@ -550,7 +550,7 @@ jobs:
         shell: bash
         env:
           FIXTURE: ${{ matrix.fixture }}
-        run: cp -r "test/fixtures/${FIXTURE}/." .
+        run: cp -R "test/fixtures/${FIXTURE}/." .
 
       # The error annotation of this step is expected: the step must fail
       - name: Run build-package action (local)
