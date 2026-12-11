@@ -11,7 +11,7 @@ the wheel, and uploads `dist/` (wheel and sdist only) as an artifact. It exposes
 All logic is inline in `action.yaml`; there is no separate script. `scripts/test-helper.sh`
 (assertions shared by the test jobs), `scripts/load-cases.sh` (turns `test/cases.json` into job
 matrices), `test/fixtures/` (throwaway packages that the test workflows build), `dev/check_export.sh`
-(maintainer check of the exported files) and `dev/check_readme.sh` (maintainer check that the README
+(maintainer check of the release archive) and `dev/check_readme.sh` (maintainer check that the README
 documents the inputs and outputs of `action.yaml`) are not part of the action itself. It is tested on
 Linux, macOS and Windows (Git Bash) and on every standard Python version; the README claims all of
 them, so every OS and Python version claimed is in a test matrix and every cell of a matrix is
@@ -74,12 +74,14 @@ claimed.
   PR with the quarterly review. Pinning actions does not
   cover them.
 - The default `python-version` (`3.14`) is bumped together with the workflow config.
-- Only ship what the action needs at runtime: files the action itself uses (`action.yaml`,
-  `LICENSE`) are exported, and `.gitattributes` marks everything else `export-ignore`. When the
-  action starts using a new file, un-ignore it there and add it to `EXPECTED` in
-  `dev/check_export.sh`. Never make the action read tests, fixtures or other repo files that are not
-  exported. Check the exported set with `make check-export` (or `git archive --worktree-attributes
-HEAD | tar t`).
+- Ship everything by default and ignore only the directories that the action does not use at
+  runtime (`.gitattributes`: `.make/`, `dev/`, `review/` and `test/`). The archive is also what
+  tools such as OpenSSF Scorecard read (the GitHub tarball applies `export-ignore`), so `README.md`,
+  `SECURITY.md`, `CODEOWNERS` and `.github/` must stay in it. Do not ignore a small file to save
+  space. When the action starts using a new file, add it to `REQUIRED` in `dev/check_export.sh`; if
+  it is in an ignored directory, move it or stop ignoring the directory. Never make the action read
+  the ignored directories. Check the archive with `make check-export` (it runs on the committed
+  `HEAD`) or `git archive --worktree-attributes HEAD | tar t`.
 
 ## Shell script rules (`scripts/*.sh`, `dev/*.sh`)
 
@@ -112,7 +114,7 @@ Files are prefixed by role, mirroring `durandtibo/cancel-queued-runs-action`:
     formatted (`make format` followed by `git diff --exit-code`); `lint` runs `make lint` (YAML,
     Makefile, shell, Markdown and the workflow files with actionlint), so CI and a local run use
     the same target.
-  - `ci-export.yaml`: checks the exported set (`make check-export`, `dev/check_export.sh`).
+  - `ci-export.yaml`: checks the archive (`make check-export`, `dev/check_export.sh`).
   - `ci-readme.yaml`: checks that the README inputs, outputs and defaults match `action.yaml`
     (`make check-readme`, `dev/check_readme.sh`).
   - `ci-action.yaml`: the one reusable test workflow, with a boolean input `use-released`. `ci.yaml`
@@ -229,8 +231,8 @@ Rules:
 - Tests have no side effects outside the runner: throwaway packages and artifacts, no publishing.
   Cases that depend on the trigger (`workflow_dispatch`, a tag ref) run in their own job with an
   `if`, and the header of `ci-action.yaml` says how to run them by hand.
-- Check what is shipped: the exported set (`make check-export`) must contain every file the action
-  needs, because `uses: ./` runs the whole checkout and hides a missing file.
+- Check what is shipped: the archive (`make check-export`) must contain every file the action needs
+  and stay small, because `uses: ./` runs the whole checkout and hides a missing file.
 - Set `timeout-minutes`, `fail-fast: false` and `max-parallel` on matrix jobs.
 - Keep the README inputs and outputs in step with `action.yaml`.
 

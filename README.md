@@ -346,9 +346,9 @@ The action can only be exercised end to end on GitHub Actions; there is no local
   is run by hand on a tag ref (`gh workflow run ci.yaml --ref <tag>`), because a pull request job
   cannot reproduce those triggers. All other jobs are skipped on a tag ref.
 - `test-export` runs the action from the exported archive (`git archive`) instead of the checkout.
-- `.gitattributes` marks everything except `action.yaml` and `LICENSE` as `export-ignore`, so a release
-  ships only what the action needs. `make check-export` (`ci-export.yaml`) checks the exported set,
-  because `uses: ./` runs the whole checkout and would hide a missing file.
+- `.gitattributes` marks only `.make/`, `dev/`, `review/` and `test/` as `export-ignore`, so a
+  release ships everything else. `make check-export` (`ci-export.yaml`) checks that the archive has
+  the required files, not these directories, and stays small, because `uses: ./` runs the whole checkout and would hide a missing file.
 - `make check-readme` (`ci-readme.yaml`) checks that the inputs, the outputs and the defaults in
   this README are the ones declared in `action.yaml`.
 
@@ -361,7 +361,7 @@ Files in `.github/workflows/` are prefixed by role:
 | `ci.yaml`                  | Entry point (PRs, pushes to `main`, nightly, manual); calls the reusable workflows |
 | `ci-format.yaml`           | Checks formatting and lints shell and YAML files                                   |
 | `ci-action.yaml`           | Tests the unreleased action, or the last release, against the fixtures             |
-| `ci-export.yaml`           | Checks that a release ships only the files the action needs                        |
+| `ci-export.yaml`           | Checks the content and the size of the release archive                             |
 | `ci-readme.yaml`           | Checks that the README documents the inputs and outputs of `action.yaml`           |
 | `ci-verify-workflows.yaml` | Lints the workflow files; separate triggers so it can be a required check          |
 | `lib-get-test-matrix.yaml` | Loads the OS and Python version matrices once                                      |
