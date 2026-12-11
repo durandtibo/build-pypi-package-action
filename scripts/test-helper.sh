@@ -28,11 +28,11 @@ assert_hashes() {
 		echo "::error::hashes output is not valid base64: $1"
 		return 1
 	}
-	[[ "$(printf '%s\n' "${decoded}" | grep -cE '^[0-9a-f]{64}  (\./)?[A-Za-z0-9]')" -eq 2 ]] &&
-		[[ "${decoded}" == *.tar.gz* && "${decoded}" == *.whl* ]] || {
+	if [[ "$(printf '%s\n' "${decoded}" | grep -cE '^[0-9a-f]{64}  (\./)?[A-Za-z0-9]')" -ne 2 ]] ||
+		[[ "${decoded}" != *.tar.gz* || "${decoded}" != *.whl* ]]; then
 		echo "::error::unexpected hashes output: ${decoded}"
 		return 1
-	}
+	fi
 }
 
 # assert_dist_built <checksum-file>
