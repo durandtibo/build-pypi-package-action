@@ -285,6 +285,10 @@ release tag (`@v0.1.3`), or pin the full commit SHA of a release (as for any thi
 for a
 reproducible build. Let your update bot bump it.
 
+A workflow attaches a source archive and its Sigstore bundle (`.sigstore.json`) to each new
+release. Check a downloaded archive with
+`gh attestation verify <archive> --repo durandtibo/build-pypi-package-action`.
+
 ## Upgrading from v0.0.x
 
 Breaking changes:
@@ -366,6 +370,7 @@ Files in `.github/workflows/` are prefixed by role:
 | `ci-verify-workflows.yaml` | Lints the workflow files; separate triggers so it can be a required check          |
 | `lib-get-test-matrix.yaml` | Loads the OS and Python version matrices once                                      |
 | `nightly.yaml`             | Nightly tests of the last stable release (`ci-action.yaml` with `use-released`)    |
+| `release-sign-assets.yaml` | Attaches a signed source archive to each published release                         |
 | `security-*.yaml`          | Dependency review and OSSF Scorecard                                               |
 | `bot-*.yaml`               | Scheduled automation (pin actions, sync `.make/`, format files, cancel stale runs) |
 

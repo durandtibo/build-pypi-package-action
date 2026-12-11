@@ -127,6 +127,8 @@ Files are prefixed by role, mirroring `durandtibo/cancel-queued-runs-action`:
   header comment of `ci-action.yaml` and in its `uses:` refs when a new release is made.
 - `ci-verify-workflows.yaml`: lints the workflow files themselves. It has its own triggers and
   is not called from `ci.yaml`, so it can be a required check.
+- `release-sign-assets.yaml`: on a published release (or manually for a tag), attaches a signed
+  source archive (Sigstore bundle) to the release so the Scorecard Signed-Releases check has assets.
 - `security-dependency-review.yaml`: dependency review on pull requests.
 - `security-scorecard.yaml`: OSSF Scorecard supply-chain analysis (weekly, on pushes to `main`, and
   manual runs); results go to the code-scanning dashboard.
